@@ -6,10 +6,10 @@ Remote Pay integrators using SNPD must change their application’s connecting c
 
 Using SDK version 1.4, connections to a Clover device with SNPD are configured by constructing a `WebSocketPairedCloverDeviceConfiguration`. 
 
-```
+```js
 var connectorConfiguration = new clover.WebSocketPairedCloverDeviceConfiguration(
   "wss://192.168.0.14:12345/remote_pay", // endpoint
-  "com.cloverconnector.javascript.simple.sample:1.4", // applicationId
+  "SWDEFOTWBD7XT.9MGLGMDLSYWTV", // applicationId
   "Javascript Simple Sample", // posName
   "Register_14", // serialNumber
   null, // authToken
@@ -21,9 +21,9 @@ var connectorConfiguration = new clover.WebSocketPairedCloverDeviceConfiguration
 ```
 Version 3.0 introduces the `WebSocketPairedCloverDeviceConfigurationBuilder` that allows for a simpler connection configuration without unnecessary parameters. It is recommended that integrators update their code to use the builder.
 
-```
+```js
 const networkConfigurationBuilder = new clover.WebSocketPairedCloverDeviceConfigurationBuilder(
-  "com.cloverconnector.javascript.simple.sample:3.0", // applicationId
+  "SWDEFOTWBD7XT.9MGLGMDLSYWTV", // applicationId
   "wss://192.168.0.30:12345/remote_pay", // uri
   “myPOS”, //posName
   "Register_30", //serialNumber
@@ -48,7 +48,7 @@ The following parameter changes are required to migrate from the constructor to 
 - var connectorConfiguration = new clover.WebSocketPairedCloverDeviceConfiguration(
 + const networkConfigurationBuilder = new clover.WebSocketPairedCloverDeviceConfigurationBuilder(
 - "wss://192.168.0.14:12345/remote_pay", // endpoint
-  "com.cloverconnector.javascript.simple.sample:1.4", // applicationId
+  "SWDEFOTWBD7XT.9MGLGMDLSYWTV", // applicationId
 + "wss://192.168.0.30:12345/remote_pay", // uri
   "myPOS", // posName
   "Register_30", // serialNumber
@@ -68,9 +68,9 @@ Remote Pay integrators using CPD are not required to change their application’
 
 Using SDK version 1.4, connections to a Clover device with SNPD are configured by constructing a `WebSocketCloudCloverDeviceConfiguration`. 
 
-```
+```js
 var connectorConfiguration = new clover.WebSocketCloudCloverDeviceConfiguration(
-   "com.mycompany.app.remoteApplicationId:0.0.1", // applicationId      
+   "SWDEFOTWBD7XT.9MGLGMDLSYWTV", // applicationId      
    clover.BrowserWebSocketImpl.createInstance, // webSocketFactory  
    new clover.ImageUtil(), // imageUtil
    "https://sandboxdev.dev.clover.com/", // cloverServer     
@@ -81,12 +81,12 @@ var connectorConfiguration = new clover.WebSocketCloudCloverDeviceConfiguration(
    "testTerminal1_connection1", // friendlyId
    true, // forceConnect
    1000, // heartbeatInterval
-    3000 // reconnectDelay
+   3000 // reconnectDelay
 );
 ```
 Version 3.0 introduces the `WebSocketCloudCloverDeviceConfigurationBuilder` that allows for a simpler connection configuration without unnecessary parameters. 
 
-```
+```js
 const networkConfigurationBuilder = new clover.WebSocketCloudCloverDeviceConfigurationBuilder(
   "com.mycompany.app.remoteApplicationId:0.0.1", // applicationId
   "f0f00afd4bc9c55ef0733e7cb8c3da97", // deviceId
@@ -116,7 +116,7 @@ The following parameter changes are required to migrate from the constructor to 
 ```diff
 - var connectorConfiguration = new clover.WebSocketCloudCloverDeviceConfiguration(
 + const networkConfigurationBuilder = new clover.WebSocketCloudCloverDeviceConfigurationBuilder(
-   "com.mycompany.app.remoteApplicationId:0.0.1", // applicationId      
+   "SWDEFOTWBD7XT.9MGLGMDLSYWTV", // applicationId      
 - clover.BrowserWebSocketImpl.createInstance, // webSocketFactory  
 - new clover.ImageUtil(), // imageUtil
 - "https://sandboxdev.dev.clover.com/", // cloverServer     
